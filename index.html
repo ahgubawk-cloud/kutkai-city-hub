@@ -1,122 +1,62 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="my" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kutkai City Hub — ကွတ်ခိုင် မြို့ပြဗဟိုချက် | Loi Sam Sip</title>
+  <title>Kutkai City Hub — ကွတ်ခိုင်မြို့ ဒစ်ဂျစ်တယ် ဗဟိုချက်</title>
+  <meta name="description" content="Kutkai City Hub: Emergency SOS, Local Directory, Marketplace & Jobs, Culture & Creator Hub, and Community Board for Kutkai, Northern Shan State." />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kutkai Hub" />
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
           colors: {
-            jade: '#10b981',
-            ruby: '#e11d48',
-            gold: '#f59e0b',
+            kachinGreen: '#059669',
+            kachinRed: '#dc2626',
+            kachinGold: '#eab308',
           },
           animation: {
-            'marquee': 'marquee 25s linear infinite',
-            'float-slow': 'floatSlow 7s ease-in-out infinite',
-            'pulse-gold': 'pulseGold 2.8s ease-in-out infinite',
-            'shimmer': 'shimmer 3.5s linear infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'mist-drift': 'mistDrift 22s ease-in-out infinite alternate',
+            'ticker': 'tickerMove 28s linear infinite',
           },
           keyframes: {
-            marquee: {
+            mistDrift: {
+              '0%': { transform: 'translateX(-3%) translateY(0px)' },
+              '100%': { transform: 'translateX(3%) translateY(-4px)' },
+            },
+            tickerMove: {
               '0%': { transform: 'translateX(0%)' },
               '100%': { transform: 'translateX(-50%)' },
-            },
-            floatSlow: {
-              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
-              '50%': { transform: 'translateY(-8px) scale(1.015)' },
-            },
-            pulseGold: {
-              '0%, 100%': { boxShadow: '0 0 0 0 rgba(245, 158, 11, 0.45)' },
-              '50%': { boxShadow: '0 0 22px 4px rgba(245, 158, 11, 0.25)' },
-            },
-            shimmer: {
-              '0%': { backgroundPosition: '-200% center' },
-              '100%': { backgroundPosition: '200% center' },
             }
           }
         }
       }
     }
   </script>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
-
     body {
-      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
       -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
     }
-
-    /* Kachin Traditional Woven Accent Border */
-    .kachin-weave-bar {
-      height: 5px;
-      background-image:
-        linear-gradient(135deg, #e11d48 25%, transparent 25%),
-        linear-gradient(225deg, #f59e0b 25%, transparent 25%),
-        linear-gradient(45deg, #10b981 25%, transparent 25%),
-        linear-gradient(315deg, #064e3b 25%, #090d16 25%);
-      background-position: 10px 0, 10px 0, 0 0, 0 0;
-      background-size: 10px 10px;
-      background-repeat: repeat-x;
-    }
-
     .glass-card {
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
-
-    .dark .glass-card {
-      background: rgba(11, 20, 18, 0.72);
-      border: 1px solid rgba(245, 158, 11, 0.16);
-      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
-    }
-
-    html:not(.dark) .glass-card {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(16, 185, 129, 0.2);
-      box-shadow: 0 10px 25px -10px rgba(6, 78, 59, 0.14);
-    }
-
-    .gold-shimmer-text {
-      background: linear-gradient(90deg, #fbbf24, #fde68a, #f59e0b, #fb7185, #fbbf24);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shimmer 4s linear infinite;
-    }
-
-    .sos-beacon {
-      animation: sosBeacon 2s infinite;
-    }
-
-    @keyframes sosBeacon {
-      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-      70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
-    }
-
-    .smooth-enter {
-      animation: smoothEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes smoothEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -124,466 +64,673 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    .sos-beacon {
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65);
+      animation: sosRing 2s infinite;
+    }
+    @keyframes sosRing {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
   </style>
 </head>
-<body class="bg-emerald-50/40 text-slate-900 dark:bg-[#070d0b] dark:text-slate-100 min-h-screen transition-colors duration-300">
 
-  <!-- Ambient Jade, Crimson & Gold Glows -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="absolute -top-24 -left-20 w-80 h-80 rounded-full bg-emerald-500/20 dark:bg-emerald-500/15 blur-3xl animate-float-slow"></div>
-    <div class="absolute top-1/4 -right-24 w-80 h-80 rounded-full bg-rose-600/20 dark:bg-rose-600/15 blur-3xl"></div>
-    <div class="absolute bottom-24 left-1/4 w-72 h-72 rounded-full bg-amber-400/20 dark:bg-amber-400/10 blur-3xl animate-float-slow"></div>
+<body class="min-h-screen bg-slate-950 text-slate-100 transition-colors duration-300 selection:bg-emerald-500/30">
+  <!-- Ambient Kachin Emerald, Crimson & Gold Glows -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-emerald-600/20 blur-3xl"></div>
+    <div class="absolute top-40 -right-24 h-72 w-72 rounded-full bg-red-600/15 blur-3xl"></div>
+    <div class="absolute bottom-10 left-1/3 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl"></div>
   </div>
 
-  <!-- Top Sticky Header -->
-  <header class="sticky top-0 z-40 glass-card border-b border-amber-500/20">
-    <div class="kachin-weave-bar w-full"></div>
-    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
+  <!-- Top Kachin Traditional Motif Bar -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-emerald-600 via-amber-400 to-red-600"></div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-emerald-500/20 bg-slate-950/85 glass-card">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <div class="flex items-center gap-3">
-        <!-- Traditional Emblem Badge -->
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-rose-600 to-amber-500 p-[2px] shadow-lg shadow-amber-500/20 animate-pulse-gold">
-          <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center font-extrabold text-lg text-amber-300">
-            ⛰️
-          </div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-red-700 text-amber-300 shadow-lg shadow-emerald-950/60 ring-1 ring-amber-400/40">
+          <i data-lucide="mountain" class="h-5 w-5"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-extrabold text-base tracking-tight gold-shimmer-text">Kutkai City Hub</h1>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-              LOI SAM SIP
+            <h1 class="text-base font-extrabold tracking-tight text-white sm:text-lg">Kutkai City Hub</h1>
+            <span class="rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+              KUTKAI
             </span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-emerald-200/70">ကွတ်ခိုင် မြို့ပြဗဟိုချက် • လွိုင်ဆမ်ဆစ်ဒေသ</p>
+          <p class="text-[11px] text-emerald-300/80">ကွတ်ခိုင်မြို့ ဒစ်ဂျစ်တယ် ဗဟိုချက် • Loi Sam Sip</p>
         </div>
       </div>
 
-      <!-- Theme Toggle -->
-      <button onclick="toggleTheme()" aria-label="Toggle Theme"
-        class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-amber-400 active:scale-90 transition">
-        <span id="theme-icon" class="text-lg">☀️</span>
-      </button>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme"
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-amber-300 hover:bg-white/10 transition">
+          <i id="themeIcon" data-lucide="sun" class="h-4 w-4"></i>
+        </button>
+        <button onclick="openModal()"
+          class="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-3 py-2 text-xs font-bold text-white shadow-md shadow-emerald-900/50 hover:brightness-110 transition">
+          <i data-lucide="plus-circle" class="h-4 w-4"></i>
+          <span>ကြေညာရန်</span>
+        </button>
+      </div>
     </div>
 
     <!-- Live Alert Ticker -->
-    <div class="bg-gradient-to-r from-emerald-900/40 via-rose-900/35 to-amber-900/40 border-t border-amber-500/15 py-1.5 overflow-hidden">
-      <div class="flex whitespace-nowrap animate-marquee text-xs font-medium text-amber-200">
-        <span class="mx-6">⛰️ လွိုင်ဆမ်ဆစ် တောင်တန်းရိပ် • ကွတ်ခိုင်မြို့ ဒစ်ဂျစ်တယ် မြို့ပြဗဟိုချက်</span>
-        <span class="mx-6">⚡ လျှပ်စစ်မီး အခြေအနေ: ရပ်ကွက်အလိုက် အလှည့်ကျ ပုံမှန်အတိုင်း စစ်ဆေးပါ</span>
-        <span class="mx-6">🛣️ ပြည်ထောင်စုလမ်းမကြီး: ခရီးသွားသတိပြု ဖြတ်သန်းပါ</span>
-        <span class="mx-6">🚑 အရေးပေါ် လူမှုကူညီရေး ဖုန်းလိုင်းများ ၂၄ နာရီ အသင့်ရှိပါသည်</span>
-        <span class="mx-6">⛰️ လွိုင်ဆမ်ဆစ် တောင်တန်းရိပ် • ကွတ်ခိုင်မြို့ ဒစ်ဂျစ်တယ် မြို့ပြဗဟိုချက်</span>
-        <span class="mx-6">⚡ လျှပ်စစ်မီး အခြေအနေ: ရပ်ကွက်အလိုက် အလှည့်ကျ ပုံမှန်အတိုင်း စစ်ဆေးပါ</span>
-        <span class="mx-6">🛣️ ပြည်ထောင်စုလမ်းမကြီး: ခရီးသွားသတိပြု ဖြတ်သန်းပါ</span>
+    <div class="overflow-hidden border-t border-amber-400/20 bg-red-950/40 py-1.5">
+      <div class="flex w-max animate-ticker gap-8 whitespace-nowrap text-xs text-amber-200">
+        <span>⚡ ကွတ်ခိုင်မြို့ အရေးပေါ်သတင်းနှင့် လျှပ်စစ်/လမ်းပန်းအခြေအနေများကို ဤနေရာတွင် အချိန်နှင့်တစ်ပြေးညီ မျှဝေနိုင်ပါသည်။</span>
+        <span>🏔️ လွိုင်ဆမ်ဆစ်တောင် ဒေသခံ မိတ်ဆွေများအတွက် SOS၊ ဝန်ဆောင်မှု၊ ဈေးကွက်နှင့် ယဉ်ကျေးမှု ဗဟိုချက်။</span>
+        <span>⚡ ကွတ်ခိုင်မြို့ အရေးပေါ်သတင်းနှင့် လျှပ်စစ်/လမ်းပန်းအခြေအနေများကို ဤနေရာတွင် အချိန်နှင့်တစ်ပြေးညီ မျှဝေနိုင်ပါသည်။</span>
+        <span>🏔️ လွိုင်ဆမ်ဆစ်တောင် ဒေသခံ မိတ်ဆွေများအတွက် SOS၊ ဝန်ဆောင်မှု၊ ဈေးကွက်နှင့် ယဉ်ကျေးမှု ဗဟိုချက်။</span>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main id="app-content" class="relative z-10 max-w-xl mx-auto px-4 pt-4 pb-28">
-    <!-- Rendered dynamically -->
+  <!-- Main Container -->
+  <main class="mx-auto max-w-5xl px-4 pb-24 pt-4">
+    <!-- Hero Section with Loi Sam Sip Mountain Motif -->
+    <section class="relative overflow-hidden rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/90 via-slate-900/95 to-red-950/70 p-5 shadow-2xl sm:p-7">
+      <div class="relative z-10 max-w-2xl">
+        <div class="mb-2 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+          Northern Shan State • မြန်မာနိုင်ငံ
+        </div>
+        <h2 class="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+          ကွတ်ခိုင်မြို့ရဲ့ <span class="text-amber-400">လွိုင်ဆမ်ဆစ်</span> ရင်ခွင်ထဲက တစ်နေရာတည်း ဗဟိုချက်
+        </h2>
+        <p class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          အရေးပေါ် အကူအညီ၊ ဒေသခံ ဝန်ဆောင်မှုများ၊ ဈေးကွက်နှင့် အလုပ်အကိုင်၊ ဂျင်းဖော/ကချင် ယဉ်ကျေးမှုနှင့် ဖန်တီးသူများ စုဝေးရာ မိုဘိုင်းလ် ဝဘ်အက်ပ်။
+        </p>
+
+        <!-- Search Box -->
+        <div class="mt-4 flex items-center gap-2 rounded-2xl border border-white/15 bg-slate-950/75 px-3.5 py-2.5 shadow-inner">
+          <i data-lucide="search" class="h-4 w-4 text-emerald-400"></i>
+          <input id="searchInput" type="text" oninput="renderActiveTab()"
+            placeholder="ဆေးရုံ၊ ကယ်ဆယ်ရေး၊ ဆိုင်နာမည်၊ အလုပ် သို့မဟုတ် ယဉ်ကျေးမှု ရှာရန်..."
+            class="w-full bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none sm:text-sm" />
+          <button onclick="clearSearch()" class="text-xs text-slate-400 hover:text-white">ရှင်းရန်</button>
+        </div>
+      </div>
+
+      <!-- SVG Loi Sam Sip Mountain Landscape + Drifting Mist -->
+      <svg viewBox="0 0 800 220" class="pointer-events-none absolute inset-x-0 bottom-0 h-32 w-full opacity-55 sm:h-40" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="mountainBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#059669" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#022c22" stop-opacity="0.95" />
+          </linearGradient>
+          <linearGradient id="mountainFront" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#064e3b" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#090d16" stop-opacity="1" />
+          </linearGradient>
+        </defs>
+        <!-- Loi Sam Sip Peaks -->
+        <path d="M0 170 L130 85 L230 135 L395 42 L545 128 L665 72 L800 145 L800 220 L0 220 Z" fill="url(#mountainBack)" />
+        <path d="M0 195 L180 115 L310 160 L470 78 L620 152 L800 105 L800 220 L0 220 Z" fill="url(#mountainFront)" />
+        <!-- Gold Accent Ridge Line -->
+        <path d="M395 42 L425 60 M665 72 L688 85" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+        <!-- Drifting Mist -->
+        <g class="animate-mist-drift" opacity="0.45">
+          <ellipse cx="220" cy="145" rx="140" ry="14" fill="#d1fae5" />
+          <ellipse cx="540" cy="130" rx="170" ry="16" fill="#fef3c7" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- Emergency SOS Quick-Dial Cards -->
+    <section class="mt-5">
+      <div class="mb-2.5 flex items-center justify-between">
+        <h3 class="flex items-center gap-2 text-sm font-bold text-red-400">
+          <span class="h-2.5 w-2.5 rounded-full bg-red-500 sos-beacon"></span>
+          အရေးပေါ် SOS ဖုန်းခေါ်ဆိုရန် (Quick Dial)
+        </h3>
+        <span class="text-[11px] text-slate-400">ဖုန်းနံပါတ်များကို နောက်မှ ထည့်သွင်းနိုင်ပါသည်</span>
+      </div>
+
+      <div id="sosGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="mt-6 flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Main Tabs">
+      <button data-tab="home" onclick="switchTab('home')"
+        class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow transition">
+        <i data-lucide="home" class="h-3.5 w-3.5"></i> ပင်မစာမျက်နှာ
+      </button>
+      <button data-tab="directory" onclick="switchTab('directory')"
+        class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+        <i data-lucide="map-pin" class="h-3.5 w-3.5"></i> မြို့တွင်းလမ်းညွှန်
+      </button>
+      <button data-tab="market" onclick="switchTab('market')"
+        class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+        <i data-lucide="shopping-bag" class="h-3.5 w-3.5"></i> ဈေးကွက်နှင့် အလုပ်
+      </button>
+      <button data-tab="culture" onclick="switchTab('culture')"
+        class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+        <i data-lucide="sparkles" class="h-3.5 w-3.5"></i> ယဉ်ကျေးမှုနှင့် Creator Hub
+      </button>
+      <button data-tab="community" onclick="switchTab('community')"
+        class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+        <i data-lucide="message-square-plus" class="h-3.5 w-3.5"></i> ရပ်ရွာဘုတ်အဖွဲ့
+      </button>
+    </nav>
+
+    <!-- Dynamic Tab Content -->
+    <section id="tabContent" class="mt-5 space-y-5"></section>
   </main>
 
-  <!-- Floating Bottom Navigation -->
-  <nav class="fixed bottom-3 left-0 right-0 z-40 px-3">
-    <div class="max-w-xl mx-auto glass-card rounded-2xl px-2 py-1.5 flex items-center justify-around border border-amber-500/25">
-      <button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center py-1.5 px-2.5 rounded-xl text-amber-400 bg-emerald-500/15 transition active:scale-90">
-        <span class="text-lg leading-none">⛰️</span>
-        <span class="text-[10px] font-bold mt-1">Home</span>
-      </button>
-      <button data-tab="directory" onclick="switchTab('directory')" class="nav-btn flex flex-col items-center py-1.5 px-2.5 rounded-xl text-slate-400 transition active:scale-90">
-        <span class="text-lg leading-none">📍</span>
-        <span class="text-[10px] font-bold mt-1">Directory</span>
-      </button>
-      <button data-tab="market" onclick="switchTab('market')" class="nav-btn flex flex-col items-center py-1.5 px-2.5 rounded-xl text-slate-400 transition active:scale-90">
-        <span class="text-lg leading-none">🛍️</span>
-        <span class="text-[10px] font-bold mt-1">Market</span>
-      </button>
-      <button data-tab="culture" onclick="switchTab('culture')" class="nav-btn flex flex-col items-center py-1.5 px-2.5 rounded-xl text-slate-400 transition active:scale-90">
-        <span class="text-lg leading-none">🪶</span>
-        <span class="text-[10px] font-bold mt-1">Culture</span>
-      </button>
-      <button data-tab="community" onclick="switchTab('community')" class="nav-btn flex flex-col items-center py-1.5 px-2.5 rounded-xl text-slate-400 transition active:scale-90">
-        <span class="text-lg leading-none">📢</span>
-        <span class="text-[10px] font-bold mt-1">Community</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Post New Community Notice Modal -->
-  <div id="post-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-5 smooth-enter border border-amber-500/30">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-base text-amber-300">ကြေညာချက် အသစ်တင်ရန်</h3>
-        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-rose-500/20 text-rose-300 flex items-center justify-center text-sm font-bold">✕</button>
-      </div>
-      <form onsubmit="addCommunityPost(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">အမျိုးအစား (Category)</label>
-          <select id="post-category" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/90 border border-emerald-500/25 text-white focus:outline-none focus:border-amber-400">
-            <option value="Lost & Found">🔍 ပျောက်ဆုံး / တွေ့ရှိ (Lost & Found)</option>
-            <option value="Rental">🏠 အိမ် / မြေ / ဆိုင်ခန်း အငှား</option>
-            <option value="Announcement">📣 ရပ်ရွာ အသိပေးချက်</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">ခေါင်းစဉ်</label>
-          <input id="post-title" required placeholder="ဥပမာ - ဈေးအနီး ဖုန်းကျပျောက်မှု" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/90 border border-emerald-500/25 text-white focus:outline-none focus:border-amber-400" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">အသေးစိတ်နှင့် ဆက်သွယ်ရန် ဖုန်း</label>
-          <textarea id="post-desc" rows="3" required placeholder="အချက်အလက်နှင့် ဖုန်းနံပါတ် ထည့်ပါ..." class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/90 border border-emerald-500/25 text-white focus:outline-none focus:border-amber-400"></textarea>
-        </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-600 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 active:scale-98 transition">
-          တင်မည် (Publish Notice)
+  <!-- Community Post Modal -->
+  <div id="postModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-emerald-500/30 bg-slate-900 p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-base font-bold text-white">ရပ်ရွာကြေညာချက် / သတင်းတင်ရန်</h3>
+        <button onclick="closeModal()" class="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
         </button>
+      </div>
+
+      <form onsubmit="handleAddPost(event)" class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300">ခေါင်းစဉ်</label>
+          <input id="postTitle" type="text" required placeholder="ဥပမာ - ကွတ်ခိုင်လမ်းမ အခြေအနေ / သွေးလှူရှင် လိုအပ်ချက်"
+            class="mt-1 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300">အမျိုးအစား</label>
+            <select id="postCategory"
+              class="mt-1 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none">
+              <option value="သတင်း/အသိပေး">သတင်း/အသိပေး</option>
+              <option value="လူမှုကူညီရေး">လူမှုကူညီရေး</option>
+              <option value="ဈေးကွက်/အလုပ်">ဈေးကွက်/အလုပ်</option>
+              <option value="ယဉ်ကျေးမှု/Media">ယဉ်ကျေးမှု/Media</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300">တင်သူအမည်</label>
+            <input id="postAuthor" type="text" placeholder="ဒေသခံ / AlterBug"
+              class="mt-1 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300">အသေးစိတ် အကြောင်းအရာ</label>
+          <textarea id="postBody" rows="3" required placeholder="အသေးစိတ် အချက်အလက်နှင့် ဆက်သွယ်ရန် မှတ်စု..."
+            class="mt-1 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal()"
+            class="rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10">
+            မလုပ်တော့ပါ
+          </button>
+          <button type="submit"
+            class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500">
+            တင်မည် (Save)
+          </button>
+        </div>
       </form>
     </div>
   </div>
 
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-slate-950/90 py-6 text-center text-xs text-slate-400">
+    <p class="font-semibold text-emerald-300">Kutkai City Hub • ကွတ်ခိုင်မြို့ ဒစ်ဂျစ်တယ် ဗဟိုချက်</p>
+    <p class="mt-1">Built with ❤️ for Kutkai &amp; Loi Sam Sip Community • AlterBug / ဇော်ဘောက် မီဒီယာ</p>
+  </footer>
+
   <script>
-    let currentTab = 'home';
-    let directoryFilter = 'All';
-    let directorySearch = '';
-    let marketMode = 'products';
-
-    const sosContacts = [
-      { name: 'လူမှုကူညီရေးနှင့် ကယ်ဆယ်ရေး', sub: 'Social Welfare & Rescue', phone: '0900000001', badge: 'SOS', border: 'border-rose-500/45', bg: 'from-rose-950/70 via-red-900/35 to-amber-950/30' },
-      { name: 'မီးသတ်တပ်ဖွဲ့', sub: 'Fire & Emergency Response', phone: '0900000002', badge: 'FIRE', border: 'border-amber-500/45', bg: 'from-amber-950/65 via-rose-950/30 to-emerald-950/30' },
-      { name: 'ဆေးရုံ / ကျန်းမာရေး', sub: 'Hospital & Medical Care', phone: '0900000003', badge: 'MED', border: 'border-emerald-500/45', bg: 'from-emerald-950/70 via-teal-950/35 to-amber-950/20' },
-      { name: 'သွေးလှူရှင် ချိတ်ဆက်ရေး', sub: 'Blood Donor Network', phone: '0900000004', badge: 'BLOOD', border: 'border-rose-400/40', bg: 'from-rose-950/60 via-emerald-950/30 to-slate-900/50' }
+    // =========================================================================
+    // 1. EMERGENCY SOS DATA (ဖုန်းနံပါတ်နေရာများကို နောက်မှ အစားထိုးထည့်နိုင်ပါသည်)
+    // =========================================================================
+    const SOS_CONTACTS = [
+      {
+        id: 'shawang-kasa',
+        title: 'Shawang Kasa ကူညီရေး',
+        subtitle: 'လူမှုကူညီရေးနှင့် ကယ်ဆယ်ရေး',
+        phone: 'SET_PHONE_HERE',
+        accent: 'border-red-500/40 bg-red-950/35 text-red-300',
+        icon: 'heart-handshake'
+      },
+      {
+        id: 'hospital',
+        title: 'ကွတ်ခိုင် ဆေးရုံ / ဆေးခန်း',
+        subtitle: 'အရေးပေါ် ကျန်းမာရေး',
+        phone: 'SET_PHONE_HERE',
+        accent: 'border-rose-500/40 bg-rose-950/35 text-rose-300',
+        icon: 'stethoscope'
+      },
+      {
+        id: 'fire',
+        title: 'မီးသတ်တပ်ဖွဲ့',
+        subtitle: 'မီးဘေးအန္တရာယ် ကာကွယ်ရေး',
+        phone: 'SET_PHONE_HERE',
+        accent: 'border-amber-500/40 bg-amber-950/35 text-amber-300',
+        icon: 'flame'
+      },
+      {
+        id: 'blood',
+        title: 'သွေးလှူရှင် ကွန်ရက်',
+        subtitle: 'အရေးပေါ် သွေးလိုအပ်ချက်',
+        phone: 'SET_PHONE_HERE',
+        accent: 'border-emerald-500/40 bg-emerald-950/35 text-emerald-300',
+        icon: 'droplets'
+      }
     ];
 
-    const directoryItems = [
-      { id: 1, category: 'Clinics', name: 'ကွတ်ခိုင် ပြည်သူ့ဆေးရုံ / ဆေးခန်းများ', area: 'Hospital Road, Kutkai', hours: '24 Hours', phone: '0900000101', map: 'https://maps.google.com/?q=Kutkai' },
-      { id: 2, category: 'Food', name: 'ဒေသခံ လက်ဖက်ရည်နှင့် စားသောက်ဆိုင်များ', area: 'Main Market Area, Kutkai', hours: '06:00 AM – 09:00 PM', phone: '0900000102', map: 'https://maps.google.com/?q=Kutkai+Market' },
-      { id: 3, category: 'Transport', name: 'ကားဂိတ်နှင့် ခရီးသည်ပို့ဆောင်ရေး', area: 'Union Highway, Kutkai', hours: '05:00 AM – 06:00 PM', phone: '0900000103', map: 'https://maps.google.com/?q=Kutkai+Highway' },
-      { id: 4, category: 'Services', name: 'ဆိုင်ကယ် / ကား ပြင်ဆိုင်နှင့် လျှပ်စစ်ဝန်ဆောင်မှု', area: 'Ward 2, Kutkai', hours: '08:00 AM – 06:00 PM', phone: '0900000104', map: 'https://maps.google.com/?q=Kutkai' }
+    // =========================================================================
+    // 2. DIRECTORY DATA (ကွတ်ခိုင်မြို့ ဝန်ဆောင်မှုနှင့် လုပ်ငန်းများ)
+    // =========================================================================
+    const DIRECTORY_ITEMS = [
+      {
+        name: 'Mr.Duwa Computer Centre',
+        category: 'နည်းပညာနှင့် ကွန်ပျူတာ',
+        area: 'Kutkai, Northern Shan State',
+        note: 'ကွန်ပျူတာ ဝန်ဆောင်မှု၊ ပညာရေးစာကြည့်တိုက်/နည်းပညာ အထောက်အကူ',
+        phone: 'SET_PHONE_HERE'
+      },
+      {
+        name: 'Loisamsip Online Store',
+        category: 'ဒေသခံ အွန်လိုင်းစတိုး',
+        area: 'Kutkai / Loi Sam Sip',
+        note: 'ဒေသခံ အသုံးအဆောင်နှင့် ကုန်ပစ္စည်း ဝန်ဆောင်မှု',
+        phone: 'SET_PHONE_HERE'
+      },
+      {
+        name: 'ကွတ်ခိုင် ခရီးသွားနှင့် ကားဂိတ် လမ်းညွှန်',
+        category: 'ခရီးသွား / သယ်ယူပို့ဆောင်ရေး',
+        area: 'Kutkai Highway / Bus Stops',
+        note: 'လားရှိုး၊ မူဆယ်နှင့် ဒေသတွင်း လမ်းခရီး အချက်အလက်များ',
+        phone: 'SET_PHONE_HERE'
+      },
+      {
+        name: 'ဒေသခံ လက်ဖက်ရည်ဆိုင်နှင့် စားသောက်ဆိုင်များ',
+        category: 'စားသောက်ဆိုင် / လက်ဖက်ရည်',
+        area: 'Kutkai Town',
+        note: 'မနက်စာ၊ လက်ဖက်ရည်နှင့် ဒေသထွက် အစားအစာ လမ်းညွှန်',
+        phone: 'SET_PHONE_HERE'
+      }
     ];
 
-    const marketProducts = [
-      { title: 'ဒေသထွက် လက်ဖက်ခြောက် / လက်ဖက်စို', tag: 'Local Produce', price: 'Contact Seller', desc: 'လွိုင်ဆမ်ဆစ်ဒေသထွက် သဘာဝလက်ဖက် ထုတ်ကုန်များ။', phone: '0900000201' },
-      { title: 'ရိုးရာ ချည်ထည်နှင့် လက်မှုပစ္စည်းများ', tag: 'Traditional Craft', price: 'Inquire', desc: 'အစိမ်း၊ အနီ၊ ရွှေ ရိုးရာဒီဇိုင်းဖြင့် ဖန်တီးထားသော ထည်များ။', phone: '0900000202' },
-      { title: 'ဒေသထွက် သီးနှံနှင့် စိုက်ပျိုးရေးထွက်ကုန်', tag: 'Agro Goods', price: 'Wholesale / Retail', desc: 'လတ်ဆတ်သော ဒေသထွက် သီးနှံများ။', phone: '0900000203' }
+    // =========================================================================
+    // 3. MARKETPLACE & JOBS DATA (ဈေးကွက်နှင့် အလုပ်အကိုင်)
+    // =========================================================================
+    const MARKET_ITEMS = [
+      {
+        title: 'လွိုင်ဆမ်ဆစ် ဒေသထွက် လက်ဖက်နှင့် စိုက်ပျိုးရေးထွက်ကုန်',
+        tag: 'Marketplace',
+        price: 'ညှိနှိုင်းနိုင်သည်',
+        desc: 'ကွတ်ခိုင်နှင့် အနီးတစ်ဝိုက် ဒေသထွက်ကုန် ရောင်းဝယ်ရေး စာရင်း။',
+        contact: 'SET_PHONE_HERE'
+      },
+      {
+        title: 'ဒေသတွင်း Digital / Media & Community Volunteer',
+        tag: 'Jobs & Roles',
+        price: 'Community / Local',
+        desc: 'သတင်းအချက်အလက် စုဆောင်းခြင်း၊ ဗီဒီယို/ဓာတ်ပုံ မှတ်တမ်းတင်ခြင်းနှင့် ဒစ်ဂျစ်တယ် ဝန်ဆောင်မှု အခွင့်အလမ်းများ။',
+        contact: 'SET_PHONE_HERE'
+      },
+      {
+        title: 'ဖုန်း/ကွန်ပျူတာ ပြုပြင်ရေးနှင့် နည်းပညာ အကူအညီ',
+        tag: 'Services',
+        price: 'ဝန်ဆောင်မှုအလိုက်',
+        desc: 'နေ့စဉ်သုံး စက်ပစ္စည်းနှင့် ဆော့ဖ်ဝဲ/ဝဘ်ဆိုက် အကူအညီ။',
+        contact: 'SET_PHONE_HERE'
+      }
     ];
 
-    const marketJobs = [
-      { title: 'အရောင်းဝန်ထမ်း (Sales & Counter)', tag: 'Full-Time', price: 'Negotiable', desc: 'ကွတ်ခိုင်မြို့တွင်း ဆိုင်ခန်းအတွက် ဝန်ထမ်းအလိုရှိသည်။', phone: '0900000301' },
-      { title: 'ဒီဂျစ်တယ် မီဒီယာ / Video Editor', tag: 'Part-Time / Project', price: 'By Project', desc: 'ဒေသတွင်း ဗီဒီယိုနှင့် ပိုစတာဖန်တီးမှု အလုပ်အကိုင်။', phone: '0900000302' }
+    // =========================================================================
+    // 4. CULTURE & CREATOR HUB DATA (ယဉ်ကျေးမှုနှင့် ဖန်တီးသူများ)
+    // =========================================================================
+    const CULTURE_ITEMS = [
+      {
+        title: 'Jinghpaw Dictionary Web App',
+        badge: 'Language & Heritage',
+        desc: 'ဂျင်းဖော ဘာသာစကားနှင့် ဝေါဟာရများကို အလွယ်တကူ ရှာဖွေလေ့လာနိုင်သော ဝဘ်အပလီကေးရှင်း။',
+        url: 'https://jinghpaw-dictionary.onhercules.app',
+        cta: 'Dictionary ဖွင့်ရန်'
+      },
+      {
+        title: 'Kutkai YouTube Creator Hub',
+        badge: 'Creators Initiative',
+        desc: 'ကွတ်ခိုင်မြို့မှ YouTube နှင့် ဒစ်ဂျစ်တယ် ဖန်တီးသူများ အချင်းချင်း ပူးပေါင်းဆောင်ရွက်ရာ ဗဟိုချက်။',
+        url: 'https://sites.google.com/view/alterbug/',
+        cta: 'Creator Portal ကြည့်ရန်'
+      },
+      {
+        title: 'AlterBug Entertainment & Myanmar Songs Podcast',
+        badge: 'Music & Media',
+        desc: 'ဂီတဖန်တီးမှု၊ Podcast နှင့် ဒေသခံ ယဉ်ကျေးမှု အနုပညာ မှတ်တမ်းများ။',
+        url: 'https://alterbug.blogspot.com',
+        cta: 'Blog / Media ကြည့်ရန်'
+      }
     ];
 
-    let communityPosts = [
-      { category: 'Announcement', time: 'Today', title: 'Kutkai City Hub • လွိုင်ဆမ်ဆစ်ဒေသ လွှင့်တင်ခြင်း', desc: 'ကွတ်ခိုင်မြို့ခံများ အလွယ်တကူ အသုံးပြုနိုင်ရန် အရေးပေါ်ဆက်သွယ်ရေး၊ လမ်းညွှန်နှင့် ရပ်ရွာကြေညာချက်များ စတင်စုစည်းနေပါသည်။' },
-      { category: 'Rental', time: 'Yesterday', title: 'ဈေးအနီး အခန်းငှားရန် ရှိသည်', desc: 'နေထိုင်ရန် သင့်တော်သော အခန်းကျယ်။ ဆက်သွယ်ရန်: 0900000401' }
+    // =========================================================================
+    // 5. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY_POSTS = 'kutkai_city_hub_posts_v2';
+    const STORAGE_KEY_THEME = 'kutkai_city_hub_theme_v2';
+
+    const DEFAULT_POSTS = [
+      {
+        id: 1,
+        title: 'Kutkai City Hub စတင် အသုံးပြုနိုင်ပြီ',
+        category: 'သတင်း/အသိပေး',
+        author: 'ဇော်ဘောက် မီဒီယာ',
+        body: 'ကွတ်ခိုင်မြို့ခံများ အတွက် အရေးပေါ် SOS၊ မြို့တွင်းလမ်းညွှန်၊ ဈေးကွက်နှင့် ယဉ်ကျေးမှု ကဏ္ဍများကို တစ်နေရာတည်းတွင် စတင် ထည့်သွင်းထားပါသည်။',
+        time: 'ယခု'
+      }
     ];
+
+    let activeTab = 'home';
+    let posts = loadPosts();
+
+    function loadPosts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_POSTS);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [...DEFAULT_POSTS];
+    }
+
+    function savePosts() {
+      try {
+        localStorage.setItem(STORAGE_KEY_POSTS, JSON.stringify(posts));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-emerald-50/40', 'text-slate-900');
+      }
+      updateThemeIcon();
+    }
 
     function toggleTheme() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
-      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      const isDark = document.documentElement.classList.toggle('dark');
+      if (isDark) {
+        document.body.classList.remove('bg-emerald-50/40', 'text-slate-900');
+        document.body.classList.add('bg-slate-950', 'text-slate-100');
+        localStorage.setItem(STORAGE_KEY_THEME, 'dark');
+      } else {
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-emerald-50/40', 'text-slate-900');
+        localStorage.setItem(STORAGE_KEY_THEME, 'light');
+      }
+      updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderSOS() {
+      const grid = document.getElementById('sosGrid');
+      grid.innerHTML = SOS_CONTACTS.map(item => {
+        const hasPhone = item.phone && item.phone !== 'SET_PHONE_HERE';
+        const actionAttr = hasPhone
+          ? `href="tel:${item.phone}"`
+          : `href="javascript:void(0)" onclick="alert('${item.title} အတွက် ဖုန်းနံပါတ်ကို Code ထဲက SET_PHONE_HERE နေရာတွင် နောက်မှ ထည့်သွင်းနိုင်ပါသည်။')"`;
+
+        return `
+          <a ${actionAttr} class="group flex flex-col justify-between rounded-2xl border ${item.accent} p-3.5 transition hover:scale-[1.02]">
+            <div class="flex items-start justify-between gap-2">
+              <div class="rounded-xl bg-black/25 p-2">
+                <i data-lucide="${item.icon}" class="h-4 w-4"></i>
+              </div>
+              <span class="rounded-md bg-black/25 px-1.5 py-0.5 text-[10px] font-bold">SOS</span>
+            </div>
+            <div class="mt-3">
+              <p class="text-xs font-bold leading-snug sm:text-sm">${item.title}</p>
+              <p class="mt-0.5 text-[11px] opacity-80">${item.subtitle}</p>
+              <p class="mt-2 font-mono text-xs font-bold underline">${hasPhone ? item.phone : 'နံပါတ် ထည့်ရန်'}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function getQuery() {
+      return (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      renderActiveTab();
     }
 
     function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle('text-amber-400', active);
-        btn.classList.toggle('bg-emerald-500/15', active);
-        btn.classList.toggle('text-slate-400', !active);
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === tab;
+        btn.className = isCurrent
+          ? 'tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow transition'
+          : 'tab-btn flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition';
       });
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderActiveTab();
     }
 
-    function render() {
-      const container = document.getElementById('app-content');
-      if (currentTab === 'home') container.innerHTML = renderHome();
-      else if (currentTab === 'directory') container.innerHTML = renderDirectory();
-      else if (currentTab === 'market') container.innerHTML = renderMarket();
-      else if (currentTab === 'culture') container.innerHTML = renderCulture();
-      else if (currentTab === 'community') container.innerHTML = renderCommunity();
-    }
+    function renderActiveTab() {
+      const q = getQuery();
+      const container = document.getElementById('tabContent');
 
-    function renderHome() {
-      return `
-        <div class="space-y-5 smooth-enter">
-          <!-- Hero Banner with Loi Sam Sip SVG Landscape -->
-          <div class="glass-card rounded-3xl overflow-hidden relative border border-amber-400/25">
-            <!-- Loi Sam Sip Mountain SVG Silhouette & Mist Animation -->
-            <svg viewBox="0 0 600 220" class="w-full h-36 object-cover block" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#06281e" />
-                  <stop offset="55%" stop-color="#0f3d2e" />
-                  <stop offset="100%" stop-color="#451a03" stop-opacity="0.7" />
-                </linearGradient>
-                <linearGradient id="samSipPeak" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" />
-                  <stop offset="35%" stop-color="#059669" />
-                  <stop offset="100%" stop-color="#022c22" />
-                </linearGradient>
-                <linearGradient id="frontRidge" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#047857" />
-                  <stop offset="100%" stop-color="#061813" />
-                </linearGradient>
-              </defs>
-
-              <rect width="600" height="220" fill="url(#skyGrad)" />
-
-              <!-- Golden Sun Glow behind Loi Sam Sip -->
-              <circle cx="430" cy="72" r="34" fill="#fbbf24" opacity="0.22" />
-              <circle cx="430" cy="72" r="18" fill="#f59e0b" opacity="0.45" />
-
-              <!-- Loi Sam Sip Three Peaks (လွိုင်ဆမ်ဆစ်တောင်) -->
-              <path d="M 40 220 L 175 95 L 250 140 L 345 56 L 430 122 L 505 78 L 590 220 Z" fill="url(#samSipPeak)" />
-
-              <!-- Gold Ridge Highlight -->
-              <path d="M 345 56 L 372 78 L 352 84 L 345 56 Z" fill="#fbbf24" opacity="0.75" />
-              <path d="M 505 78 L 528 96 L 510 100 L 505 78 Z" fill="#fbbf24" opacity="0.65" />
-
-              <!-- Foreground Valley Ridge -->
-              <path d="M 0 220 L 0 155 L 125 128 L 245 168 L 390 135 L 600 165 L 600 220 Z" fill="url(#frontRidge)" />
-
-              <!-- Drifting Mountain Mist -->
-              <rect x="-120" y="118" width="840" height="18" rx="9" fill="#d1fae5" opacity="0.14">
-                <animateTransform attributeName="transform" type="translate" from="-40 0" to="60 0" dur="9s" repeatCount="indefinite" additive="sum" />
-              </rect>
-            </svg>
-
-            <div class="p-4 pt-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">⛰️ လွိုင်ဆမ်ဆစ်တောင် • Loi Sam Sip</span>
-                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">Kutkai</span>
+      if (activeTab === 'home') {
+        container.innerHTML = `
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-emerald-500/20 bg-white/5 p-4">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-emerald-300">မြို့တွင်း ဝန်ဆောင်မှုများ</h4>
+                <button onclick="switchTab('directory')" class="text-xs font-semibold text-amber-300 hover:underline">အားလုံးကြည့်ရန် →</button>
               </div>
-              <h2 class="text-lg font-extrabold mt-1">ကွတ်ခိုင်မြို့ အရေးပေါ်နှင့် နေ့စဉ်ဝန်ဆောင်မှု</h2>
-              <p class="text-xs text-slate-300/85 mt-1 leading-relaxed">
-                လွိုင်ဆမ်ဆစ်တောင်တန်းခြေ ကွတ်ခိုင်မြို့ခံများအတွက် အရေးပေါ်ဖုန်းလိုင်းများ၊ လမ်းညွှန်၊ ဈေးကွက်နှင့် ရပ်ရွာကြေညာချက်များကို တစ်နေရာတည်းတွင် စုစည်းထားပါသည်။
-              </p>
-            </div>
-          </div>
-
-          <!-- Emergency SOS Quick-Dial -->
-          <div>
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="font-bold text-sm flex items-center gap-2 text-rose-300">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 sos-beacon inline-block"></span>
-                အရေးပေါ် SOS ဖုန်းခေါ်ဆိုရန် (Quick-Dial)
-              </h3>
-              <span class="text-[11px] text-amber-300/80">Tap to call</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${sosContacts.map(c => `
-                <a href="tel:${c.phone}" class="glass-card rounded-2xl p-3.5 bg-gradient-to-br ${c.bg} border ${c.border} flex items-center justify-between hover:scale-[1.01] active:scale-95">
-                  <div>
-                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/30">${c.badge}</span>
-                    <div class="font-bold text-sm mt-1.5 text-white">${c.name}</div>
-                    <div class="text-[11px] text-slate-300/75">${c.sub}</div>
+              <div class="mt-3 space-y-2.5">
+                ${DIRECTORY_ITEMS.slice(0, 2).map(d => `
+                  <div class="rounded-xl bg-black/25 p-3">
+                    <p class="text-xs font-bold text-white">${d.name}</p>
+                    <p class="text-[11px] text-slate-400">${d.category} • ${d.area}</p>
                   </div>
-                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 text-slate-950 flex items-center justify-center font-extrabold shadow-lg shadow-rose-600/30">
-                    📞
-                  </div>
-                </a>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Quick Shortcuts -->
-          <div>
-            <h3 class="font-bold text-sm mb-2.5 text-emerald-300">အဓိက ကဏ္ဍများ</h3>
-            <div class="grid grid-cols-2 gap-3">
-              <button onclick="switchTab('directory')" class="glass-card rounded-2xl p-4 text-left hover:border-emerald-400/50 active:scale-95">
-                <div class="text-2xl">📍</div>
-                <div class="font-bold text-sm mt-2 text-amber-200">City Directory</div>
-                <div class="text-xs text-slate-400">ဆေးခန်း၊ ဆိုင်နှင့် ဂိတ်များ</div>
-              </button>
-              <button onclick="switchTab('market')" class="glass-card rounded-2xl p-4 text-left hover:border-amber-400/50 active:scale-95">
-                <div class="text-2xl">🛍️</div>
-                <div class="font-bold text-sm mt-2 text-amber-200">Market & Jobs</div>
-                <div class="text-xs text-slate-400">ဒေသထွက်ကုန်နှင့် အလုပ်အကိုင်</div>
-              </button>
-              <button onclick="switchTab('culture')" class="glass-card rounded-2xl p-4 text-left hover:border-rose-400/50 active:scale-95">
-                <div class="text-2xl">🪶</div>
-                <div class="font-bold text-sm mt-2 text-amber-200">Culture & Hub</div>
-                <div class="text-xs text-slate-400">ယဉ်ကျေးမှုနှင့် Creator များ</div>
-              </button>
-              <button onclick="switchTab('community')" class="glass-card rounded-2xl p-4 text-left hover:border-emerald-400/50 active:scale-95">
-                <div class="text-2xl">📢</div>
-                <div class="font-bold text-sm mt-2 text-amber-200">Community Board</div>
-                <div class="text-xs text-slate-400">ကြေညာချက်နှင့် ငှားရမ်းမှု</div>
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderDirectory() {
-      const cats = ['All', 'Clinics', 'Food', 'Transport', 'Services'];
-      const filtered = directoryItems.filter(item => {
-        const matchCat = directoryFilter === 'All' || item.category === directoryFilter;
-        const q = directorySearch.toLowerCase();
-        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.area.toLowerCase().includes(q);
-        return matchCat && matchSearch;
-      });
-
-      return `
-        <div class="space-y-4 smooth-enter">
-          <h2 class="text-lg font-extrabold text-amber-300">📍 မြို့တွင်း လမ်းညွှန် (City Directory)</h2>
-          <input type="text" value="${directorySearch}" oninput="directorySearch = this.value; render();"
-            placeholder="ဆေးခန်း၊ စားသောက်ဆိုင်၊ ရပ်ကွက် ရှာရန်..."
-            class="w-full glass-card rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-
-          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-            ${cats.map(cat => `
-              <button onclick="directoryFilter = '${cat}'; render();"
-                class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${directoryFilter === cat ? 'bg-gradient-to-r from-emerald-500 to-amber-500 text-slate-950' : 'glass-card text-slate-300'}">
-                ${cat}
-              </button>
-            `).join('')}
-          </div>
-
-          <div class="space-y-3">
-            ${filtered.map(d => `
-              <div class="glass-card rounded-2xl p-4 space-y-2.5">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${d.category}</span>
-                <h3 class="font-bold text-sm mt-1 text-white">${d.name}</h3>
-                <p class="text-xs text-slate-400">${d.area} • ${d.hours}</p>
-                <div class="flex gap-2 pt-1">
-                  <a href="tel:${d.phone}" class="flex-1 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-center text-xs font-bold active:scale-95">
-                    📞 ဖုန်းခေါ်ရန်
-                  </a>
-                  <a href="${d.map}" target="_blank" class="flex-1 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/35 text-center text-xs font-bold active:scale-95">
-                    🗺️ Maps
-                  </a>
-                </div>
+                `).join('')}
               </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
+            </div>
 
-    function renderMarket() {
-      const list = marketMode === 'products' ? marketProducts : marketJobs;
-      return `
-        <div class="space-y-4 smooth-enter">
-          <h2 class="text-lg font-extrabold text-amber-300">🛍️ ဒေသထွက်ကုန်နှင့် အလုပ်အကိုင်</h2>
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl glass-card">
-            <button onclick="marketMode = 'products'; render();"
-              class="py-2 rounded-xl text-xs font-extrabold transition ${marketMode === 'products' ? 'bg-gradient-to-r from-emerald-500 to-amber-400 text-slate-950' : 'text-slate-300'}">
-              ဒေသထွက်ကုန် (Products)
-            </button>
-            <button onclick="marketMode = 'jobs'; render();"
-              class="py-2 rounded-xl text-xs font-extrabold transition ${marketMode === 'jobs' ? 'bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950' : 'text-slate-300'}">
-              အလုပ်အကိုင် (Jobs)
-            </button>
+            <div class="rounded-2xl border border-amber-500/20 bg-white/5 p-4">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-amber-300">ယဉ်ကျေးမှုနှင့် Creator Hub</h4>
+                <button onclick="switchTab('culture')" class="text-xs font-semibold text-emerald-300 hover:underline">အားလုံးကြည့်ရန် →</button>
+              </div>
+              <div class="mt-3 space-y-2.5">
+                ${CULTURE_ITEMS.slice(0, 2).map(c => `
+                  <div class="rounded-xl bg-black/25 p-3">
+                    <p class="text-xs font-bold text-white">${c.title}</p>
+                    <p class="mt-0.5 text-[11px] text-slate-300 line-clamp-2">${c.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
           </div>
 
-          <div class="space-y-3">
-            ${list.map(m => `
-              <div class="glass-card rounded-2xl p-4 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">${m.tag}</span>
-                  <span class="text-xs font-bold text-amber-300">${m.price}</span>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-white">နောက်ဆုံး ရပ်ရွာသတင်းများ</h4>
+              <button onclick="switchTab('community')" class="text-xs font-semibold text-emerald-300 hover:underline">ဘုတ်အဖွဲ့သို့ →</button>
+            </div>
+            <div class="mt-3 space-y-2.5">
+              ${posts.slice(0, 2).map(p => renderPostCard(p)).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeTab === 'directory') {
+        const filtered = DIRECTORY_ITEMS.filter(item =>
+          !q || [item.name, item.category, item.area, item.note].some(v => v.toLowerCase().includes(q))
+        );
+        container.innerHTML = `
+          <div class="grid gap-3 sm:grid-cols-2">
+            ${filtered.length ? filtered.map(item => `
+              <div class="rounded-2xl border border-emerald-500/20 bg-white/5 p-4">
+                <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">${item.category}</span>
+                <h4 class="mt-2 text-base font-bold text-white">${item.name}</h4>
+                <p class="text-xs text-amber-300/90">${item.area}</p>
+                <p class="mt-1.5 text-xs text-slate-300">${item.note}</p>
+                <p class="mt-3 font-mono text-xs text-slate-400">ဆက်သွယ်ရန်: ${item.phone === 'SET_PHONE_HERE' ? 'နောက်မှ ထည့်ရန်' : item.phone}</p>
+              </div>
+            `).join('') : '<p class="text-sm text-slate-400">ရှာဖွေမှုနှင့် ကိုက်ညီသော အချက်အလက် မတွေ့ပါ။</p>'}
+          </div>
+        `;
+      } else if (activeTab === 'market') {
+        const filtered = MARKET_ITEMS.filter(item =>
+          !q || [item.title, item.tag, item.price, item.desc].some(v => v.toLowerCase().includes(q))
+        );
+        container.innerHTML = `
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            ${filtered.length ? filtered.map(item => `
+              <div class="flex flex-col justify-between rounded-2xl border border-amber-500/20 bg-white/5 p-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">${item.tag}</span>
+                    <span class="text-xs font-semibold text-emerald-300">${item.price}</span>
+                  </div>
+                  <h4 class="mt-2.5 text-sm font-bold text-white">${item.title}</h4>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${item.desc}</p>
                 </div>
-                <h3 class="font-bold text-sm text-white">${m.title}</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">${m.desc}</p>
-                <a href="tel:${m.phone}" class="inline-block mt-1 px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold active:scale-95">
-                  ဆက်သွယ်ရန် (${m.phone})
+                <p class="mt-4 border-t border-white/10 pt-2.5 font-mono text-[11px] text-slate-400">
+                  ဆက်သွယ်ရန်: ${item.contact === 'SET_PHONE_HERE' ? 'နောက်မှ ထည့်ရန်' : item.contact}
+                </p>
+              </div>
+            `).join('') : '<p class="text-sm text-slate-400">ရှာဖွေမှုနှင့် ကိုက်ညီသော ဈေးကွက်/အလုပ် မတွေ့ပါ။</p>'}
+          </div>
+        `;
+      } else if (activeTab === 'culture') {
+        const filtered = CULTURE_ITEMS.filter(item =>
+          !q || [item.title, item.badge, item.desc].some(v => v.toLowerCase().includes(q))
+        );
+        container.innerHTML = `
+          <div class="grid gap-3 sm:grid-cols-3">
+            ${filtered.map(item => `
+              <div class="flex flex-col justify-between rounded-2xl border border-red-500/25 bg-gradient-to-b from-white/5 to-red-950/20 p-4">
+                <div>
+                  <span class="rounded-full bg-red-500/15 px-2.5 py-0.5 text-[11px] font-bold text-red-300">${item.badge}</span>
+                  <h4 class="mt-2.5 text-base font-bold text-white">${item.title}</h4>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${item.desc}</p>
+                </div>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                  class="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500 transition">
+                  <span>${item.cta}</span>
+                  <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
                 </a>
               </div>
             `).join('')}
           </div>
-        </div>
-      `;
-    }
-
-    function renderCulture() {
-      return `
-        <div class="space-y-4 smooth-enter">
-          <h2 class="text-lg font-extrabold text-amber-300">🪶 ယဉ်ကျေးမှု၊ လွိုင်ဆမ်ဆစ်နှင့် Creator Hub</h2>
-          <div class="kachin-weave-bar rounded-full"></div>
-
-          <div class="glass-card rounded-2xl p-4 space-y-2 border-l-4 border-l-emerald-500">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">LOI SAM SIP & HERITAGE</span>
-            <h3 class="font-bold text-base text-white">လွိုင်ဆမ်ဆစ်တောင်နှင့် ကွတ်ခိုင်ဒေသ မှတ်တမ်း</h3>
-            <p class="text-xs text-slate-300/85 leading-relaxed">
-              ကချင်ရိုးရာ အစိမ်း၊ အနီ၊ ရွှေ အရောင်စုံ ယဉ်ကျေးမှု အငွေ့အသက်နှင့်အတူ ဒေသသမိုင်း၊ ဓလေ့ထုံးတမ်းနှင့် ဘာသာစကား/စာပေ ထိန်းသိမ်းရေး အချက်အလက်များကို စုစည်းတင်ပြမည့် ကဏ္ဍဖြစ်ပါသည်။
-            </p>
-          </div>
-
-          <div class="glass-card rounded-2xl p-4 space-y-2 border-l-4 border-l-amber-400">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">CREATOR HUB</span>
-            <h3 class="font-bold text-base text-white">Kutkai YouTube & Media Creators</h3>
-            <p class="text-xs text-slate-300/85 leading-relaxed">
-              ကွတ်ခိုင်မြို့ခံ Content Creator များ၊ ဂီတဖန်တီးသူများနှင့် ဒေသမီဒီယာ လှုပ်ရှားမှုများကို ချိတ်ဆက်မြှင့်တင်ပေးမည့် နေရာ။
-            </p>
-          </div>
-
-          <div class="glass-card rounded-2xl p-4 space-y-2 border-l-4 border-l-rose-500">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">DIGITAL LIBRARY</span>
-            <h3 class="font-bold text-base text-white">အွန်လိုင်း စာကြည့်တိုက်နှင့် မှတ်တမ်း</h3>
-            <p class="text-xs text-slate-300/85 leading-relaxed">
-              ဒေသခံများ ဖတ်ရှုလေ့လာနိုင်မည့် စာအုပ်စာရင်းများနှင့် ဒစ်ဂျစ်တယ် မှတ်တမ်းလင့်ခ်များ။
-            </p>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderCommunity() {
-      return `
-        <div class="space-y-4 smooth-enter">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-extrabold text-amber-300">📢 အသိုင်းအဝိုင်း ကြေညာချက်ဘုတ်</h2>
-            <button onclick="openModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 active:scale-95 transition">
-              + Post တင်ရန်
+        `;
+      } else if (activeTab === 'community') {
+        const filtered = posts.filter(item =>
+          !q || [item.title, item.category, item.author, item.body].some(v => v.toLowerCase().includes(q))
+        );
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-500/20 bg-white/5 p-4">
+            <div>
+              <h4 class="text-sm font-bold text-white">ရပ်ရွာဘုတ်အဖွဲ့ (Auto-Saved in Browser)</h4>
+              <p class="text-xs text-slate-400">တင်လိုက်သော သတင်းနှင့် ကြေညာချက်များကို ဤဖုန်းထဲတွင် သိမ်းဆည်းထားပါသည်။</p>
+            </div>
+            <button onclick="openModal()"
+              class="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500">
+              + ကြေညာချက် အသစ်တင်ရန်
             </button>
           </div>
-
           <div class="space-y-3">
-            ${communityPosts.map(p => `
-              <div class="glass-card rounded-2xl p-4 space-y-1.5">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">${p.category}</span>
-                  <span class="text-slate-400">${p.time}</span>
-                </div>
-                <h3 class="font-bold text-sm pt-1 text-white">${p.title}</h3>
-                <p class="text-xs text-slate-300/85 leading-relaxed">${p.desc}</p>
-              </div>
-            `).join('')}
+            ${filtered.length ? filtered.map(p => renderPostCard(p, true)).join('') : '<p class="text-sm text-slate-400">ပို့စ် မရှိသေးပါ။</p>'}
           </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderPostCard(p, allowDelete = false) {
+      return `
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">${p.category}</span>
+              <span class="text-xs font-semibold text-amber-300">${p.author || 'ဒေသခံ'}</span>
+              <span class="text-[11px] text-slate-400">• ${p.time || ''}</span>
+            </div>
+            ${allowDelete ? `<button onclick="deletePost(${p.id})" class="text-xs text-red-400 hover:underline">ဖျက်ရန်</button>` : ''}
+          </div>
+          <h5 class="mt-2 text-sm font-bold text-white">${p.title}</h5>
+          <p class="mt-1 text-xs leading-relaxed text-slate-300">${p.body}</p>
         </div>
       `;
     }
 
+    // =========================================================================
+    // 7. MODAL & POST ACTIONS
+    // =========================================================================
     function openModal() {
-      const m = document.getElementById('post-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      const modal = document.getElementById('postModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeModal() {
-      const m = document.getElementById('post-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      const modal = document.getElementById('postModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    function addCommunityPost(e) {
+    function handleAddPost(e) {
       e.preventDefault();
-      const category = document.getElementById('post-category').value;
-      const title = document.getElementById('post-title').value.trim();
-      const desc = document.getElementById('post-desc').value.trim();
-      if (!title || !desc) return;
+      const title = document.getElementById('postTitle').value.trim();
+      const category = document.getElementById('postCategory').value;
+      const author = document.getElementById('postAuthor').value.trim() || 'ဒေသခံ';
+      const body = document.getElementById('postBody').value.trim();
+      if (!title || !body) return;
 
-      communityPosts.unshift({ category, time: 'Just now', title, desc });
-      document.getElementById('post-title').value = '';
-      document.getElementById('post-desc').value = '';
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      posts.unshift({
+        id: Date.now(),
+        title,
+        category,
+        author,
+        body,
+        time: timeLabel
+      });
+
+      savePosts();
+      e.target.reset();
       closeModal();
-      render();
+      switchTab('community');
     }
 
-    render();
+    function deletePost(id) {
+      posts = posts.filter(p => p.id !== id);
+      savePosts();
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    initTheme();
+    renderSOS();
+    renderActiveTab();
+    lucide.createIcons();
   </script>
 </body>
 </html>
