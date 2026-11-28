@@ -1,0 +1,19 @@
+{
+  "name": "Kutkai City Hub — ကွတ်ခိုင်မြို့ ဒစ်ဂျစ်တယ် ဗဟိုချက်",
+  "short_name": "Kutkai Hub",
+  "description": "Emergency SOS, Local Directory, Marketplace & Jobs, Culture & Creator Hub, and Community Board for Kutkai, Northern Shan State.",
+  "start_url": "/kutkai-city-hub/",
+  "scope": "/kutkai-city-hub/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020617",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
