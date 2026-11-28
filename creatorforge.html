@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreatorForge V2 — AlterBug Multi-Format Studio</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Myanmar"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500/30">
+  <div class="h-1.5 w-full bg-gradient-to-r from-emerald-600 via-amber-400 to-red-600"></div>
+
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-bold text-emerald-300 hover:bg-white/10">
+            ← Kutkai Hub
+          </a>
+          <span class="text-lg font-extrabold tracking-tight text-white">CreatorForge</span>
+          <span class="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+            PROTOTYPE V2
+          </span>
+        </div>
+        <p class="mt-1 text-xs text-slate-400">One-Person Multi-Format Publishing Hub • AlterBug / ဇော်ဘောက် မီဒီယာ</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="saveDraftToList()"
+          class="rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-500/25 transition">
+          + Draft သိမ်းရန်
+        </button>
+        <button type="button" onclick="copyCurrentOutput()"
+          class="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500 transition">
+          Output Copy ကူးရန်
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-6xl gap-5 px-4 py-6 lg:grid-cols-12">
+    <section class="space-y-5 lg:col-span-5">
+      <div class="space-y-4 rounded-3xl border border-white/10 bg-white/5 p-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-amber-300">၁။ ဖန်တီးမှု အချက်အလက် (Auto-Save)</h2>
+          <span id="saveStatus" class="text-[11px] font-semibold text-emerald-400">Auto-saved</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300">ဖန်တီးမှု ခေါင်းစဉ် (Title)</label>
+          <input id="cfTitle" type="text" oninput="syncForge()"
+            value="Loi Sam Sip Echoes — Raw Session"
+            class="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300">Format / Genre</label>
+            <select id="cfFormat" onchange="syncForge()"
+              class="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none">
+              <option value="Music Track (Alt-Metal / Folk)">Music Track (Alt-Metal / Folk)</option>
+              <option value="Myanmar Songs Podcast">Myanmar Songs Podcast</option>
+              <option value="Creator Hub / Kutkai">Creator Hub / Kutkai</option>
+              <option value="Notes & Story">Notes &amp; Story</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300">Blog Label</label>
+            <select id="cfLabel" onchange="syncForge()"
+              class="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none">
+              <option value="Music">Music</option>
+              <option value="Podcast">Podcast</option>
+              <option value="Kutkai">Kutkai</option>
+              <option value="Creator Hub">Creator Hub</option>
+              <option value="Notes">Notes</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300">Mood / Visual &amp; Cover Note</label>
+          <input id="cfVisual" type="text" oninput="syncForge()"
+            value="Emerald mist over Loi Sam Sip, warm gold &amp; crimson border accent"
+            class="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300">စာသား / မှတ်စု / Episode Summary</label>
+          <textarea id="cfBody" rows="4" oninput="syncForge()"
+            class="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none">ကွတ်ခိုင်နဲ့ လွိုင်ဆမ်ဆစ်ဒေသက ခံစားချက်နဲ့ ဖန်တီးမှု မှတ်တမ်းအသစ်။ ဂီတ၊ Podcast နဲ့ ဒစ်ဂျစ်တယ် ဗဟိုချက်တွေကို တစ်နေရာတည်း ချိတ်ဆက်ထားသည်။</textarea>
+        </div>
+
+        <div>
+          <p class="mb-2 text-xs font-semibold text-slate-400">ချိတ်ဆက်ထားသော Ecosystem Links</p>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="index.html"
+              class="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300 hover:bg-emerald-500/25">Kutkai City Hub →</a>
+            <a href="https://jinghpaw-dictionary.onhercules.app" target="_blank" rel="noopener noreferrer"
+              class="rounded-lg bg-amber-500/15 px-2.5 py-1 font-semibold text-amber-300 hover:bg-amber-500/25">Jinghpaw Dictionary ↗</a>
+            <a href="https://sites.google.com/view/alterbug/" target="_blank" rel="noopener noreferrer"
+              class="rounded-lg bg-white/10 px-2.5 py-1 font-semibold text-slate-200 hover:bg-white/15">AlterBug Portal ↗</a>
+            <a href="https://alterbug.blogspot.com" target="_blank" rel="noopener noreferrer"
+              class="rounded-lg bg-red-500/15 px-2.5 py-1 font-semibold text-red-300 hover:bg-red-500/25">AlterBug Blog ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-emerald-300">၂။ Saved Drafts (<span id="draftCount">0</span>)</h3>
+          <button type="button" onclick="exportDraftsJson()" class="text-[11px] font-semibold text-amber-300 hover:underline">
+            JSON Copy
+          </button>
+        </div>
+        <div id="draftsList" class="mt-3 space-y-2.5"></div>
+      </div>
+    </section>
+
+    <section class="space-y-5 lg:col-span-7">
+      <div class="rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/70 via-slate-900 to-red-950/50 p-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="outBadge" class="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300"></span>
+          <span id="outLabel" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-300"></span>
+        </div>
+        <h3 id="outTitle" class="mt-3 text-xl font-extrabold text-white"></h3>
+        <p id="outBody" class="mt-2 text-sm leading-relaxed text-slate-200"></p>
+      </div>
+
+      <div class="rounded-3xl border border-amber-500/25 bg-white/5 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-sm font-bold text-amber-300">၃။ Cover &amp; Thumbnail Prompt Generator</h4>
+          <div class="flex items-center gap-2">
+            <select id="promptRatio" onchange="syncForge()"
+              class="rounded-lg border border-white/15 bg-slate-900 px-2.5 py-1 text-xs text-white">
+              <option value="1:1 Cover Art">1:1 Cover Art</option>
+              <option value="16:9 YouTube Thumbnail">16:9 YouTube Thumbnail</option>
+              <option value="9:16 Vertical Short">9:16 Vertical Short</option>
+            </select>
+            <button type="button" onclick="copyText('outCoverPrompt', 'Cover Prompt ကို Copy ကူးပြီးပါပြီ')"
+              class="rounded-lg bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-200 hover:bg-amber-500/30">
+              Copy Prompt
+            </button>
+          </div>
+        </div>
+        <pre id="outCoverPrompt" class="mt-3 overflow-x-auto rounded-2xl bg-slate-900 p-3.5 text-xs leading-relaxed text-amber-100 whitespace-pre-wrap"></pre>
+      </div>
+
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-sm font-bold text-white">၄။ Multi-Format Output</h4>
+          <div class="flex gap-1.5 text-xs">
+            <button type="button" data-mode="blog" onclick="setOutputMode('blog')"
+              class="mode-btn rounded-lg bg-emerald-600 px-3 py-1 font-bold text-white">Blog &amp; Hub</button>
+            <button type="button" data-mode="social" onclick="setOutputMode('social')"
+              class="mode-btn rounded-lg bg-white/10 px-3 py-1 font-semibold text-slate-300 hover:bg-white/15">Social Caption</button>
+            <button type="button" data-mode="show" onclick="setOutputMode('show')"
+              class="mode-btn rounded-lg bg-white/10 px-3 py-1 font-semibold text-slate-300 hover:bg-white/15">Podcast / Video</button>
+          </div>
+        </div>
+        <pre id="outSnippet" class="mt-3 overflow-x-auto rounded-2xl bg-slate-900 p-3.5 text-xs leading-relaxed text-emerald-200 whitespace-pre-wrap"></pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 rounded-full border border-emerald-400/40 bg-slate-900 px-4 py-2 text-xs font-bold text-emerald-200 opacity-0 transition-opacity"></div>
+
+  <script>
+    const STATE_KEY = 'creatorforge_v2_state';
+    const DRAFTS_KEY = 'creatorforge_v2_drafts';
+    let outputMode = 'blog';
+    let drafts = loadDrafts();
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window._cfToast);
+      window._cfToast = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2100);
+    }
+
+    function getFormData() {
+      return {
+        title: document.getElementById('cfTitle').value.trim(),
+        format: document.getElementById('cfFormat').value,
+        label: document.getElementById('cfLabel').value,
+        visual: document.getElementById('cfVisual').value.trim(),
+        body: document.getElementById('cfBody').value.trim(),
+        ratio: document.getElementById('promptRatio').value
+      };
+    }
+
+    function setOutputMode(mode) {
+      outputMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mode') === mode;
+        btn.className = active
+          ? 'mode-btn rounded-lg bg-emerald-600 px-3 py-1 font-bold text-white'
+          : 'mode-btn rounded-lg bg-white/10 px-3 py-1 font-semibold text-slate-300 hover:bg-white/15';
+      });
+      syncForge();
+    }
+
+    function syncForge() {
+      const d = getFormData();
+      const title = d.title || 'Untitled Creation';
+
+      document.getElementById('outTitle').textContent = title;
+      document.getElementById('outBadge').textContent = d.format;
+      document.getElementById('outLabel').textContent = `Label: ${d.label}`;
+      document.getElementById('outBody').textContent = d.body;
+
+      const coverPrompt =
+`[${d.ratio}] High-detail artwork for "${title}" (${d.format}). ` +
+`Visual direction: ${d.visual || 'atmospheric mountain landscape with emerald green, warm gold, and deep crimson accents'}. ` +
+`Clean composition, rich lighting, no watermarks, no clutter.`;
+      document.getElementById('outCoverPrompt').textContent = coverPrompt;
+
+      let snippet = '';
+      if (outputMode === 'blog') {
+        snippet =
+`[${d.label}] ${title}
+${d.body}
+
+• Kutkai City Hub: https://ahgubawk-cloud.github.io/kutkai-city-hub/
+• Jinghpaw Dictionary: https://jinghpaw-dictionary.onhercules.app
+• AlterBug Portal: https://sites.google.com/view/alterbug/
+• AlterBug Blog: https://alterbug.blogspot.com`;
+      } else if (outputMode === 'social') {
+        snippet =
+`🏔️ ${title} (${d.format})
+${d.body}
+
+Explore more:
+👉 Kutkai City Hub: https://ahgubawk-cloud.github.io/kutkai-city-hub/
+👉 AlterBug Blog: https://alterbug.blogspot.com
+#AlterBug #Kutkai #${d.label.replace(/\s+/g, '')}`;
+      } else {
+        snippet =
+`EPISODE / SESSION NOTES: ${title}
+Format: ${d.format} | Label: ${d.label}
+Summary: ${d.body}
+
+Links & Resources:
+- AlterBug Portal: https://sites.google.com/view/alterbug/
+- Kutkai City Hub: https://ahgubawk-cloud.github.io/kutkai-city-hub/
+- Jinghpaw Dictionary: https://jinghpaw-dictionary.onhercules.app`;
+      }
+
+      document.getElementById('outSnippet').textContent = snippet;
+
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(d));
+        document.getElementById('saveStatus').textContent = 'Auto-saved';
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.title !== undefined) document.getElementById('cfTitle').value = d.title;
+        if (d.format) document.getElementById('cfFormat').value = d.format;
+        if (d.label) document.getElementById('cfLabel').value = d.label;
+        if (d.visual !== undefined) document.getElementById('cfVisual').value = d.visual;
+        if (d.body !== undefined) document.getElementById('cfBody').value = d.body;
+        if (d.ratio) document.getElementById('promptRatio').value = d.ratio;
+      } catch (e) {}
+    }
+
+    function loadDrafts() {
+      try {
+        const raw = localStorage.getItem(DRAFTS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [];
+    }
+
+    function persistDrafts() {
+      try {
+        localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
+      } catch (e) {}
+      renderDrafts();
+    }
+
+    function saveDraftToList() {
+      const d = getFormData();
+      if (!d.title && !d.body) {
+        toast('ခေါင်းစဉ် သို့မဟုတ် စာသား ထည့်ပါ');
+        return;
+      }
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      drafts.unshift({
+        id: Date.now(),
+        savedAt: now,
+        ...d
+      });
+      persistDrafts();
+      toast('Draft List ထဲ သိမ်းဆည်းပြီးပါပြီ');
+    }
+
+    function loadDraftById(id) {
+      const found = drafts.find(item => item.id === id);
+      if (!found) return;
+      document.getElementById('cfTitle').value = found.title || '';
+      if (found.format) document.getElementById('cfFormat').value = found.format;
+      if (found.label) document.getElementById('cfLabel').value = found.label;
+      document.getElementById('cfVisual').value = found.visual || '';
+      document.getElementById('cfBody').value = found.body || '';
+      if (found.ratio) document.getElementById('promptRatio').value = found.ratio;
+      syncForge();
+      toast('Draft ကို ပြန်တင်ပြီးပါပြီ');
+    }
+
+    function deleteDraftById(id) {
+      drafts = drafts.filter(item => item.id !== id);
+      persistDrafts();
+      toast('Draft ကို ဖျက်လိုက်ပါပြီ');
+    }
+
+    function renderDrafts() {
+      document.getElementById('draftCount').textContent = drafts.length;
+      const box = document.getElementById('draftsList');
+      if (!drafts.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400">Draft မရှိသေးပါ။ အပေါ်က "+ Draft သိမ်းရန်" ကို နှိပ်ပြီး သိမ်းဆည်းနိုင်ပါသည်။</p>';
+        return;
+      }
+      box.innerHTML = drafts.map(item => `
+        <div class="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-900/80 p-3">
+          <div class="min-w-0">
+            <p class="truncate text-xs font-bold text-white">${item.title || 'Untitled'}</p>
+            <p class="text-[11px] text-slate-400">${item.label} • ${item.savedAt || ''}</p>
+          </div>
+          <div class="flex shrink-0 gap-1.5 text-xs">
+            <button type="button" onclick="loadDraftById(${item.id})"
+              class="rounded-lg bg-emerald-600/80 px-2.5 py-1 font-bold text-white hover:bg-emerald-500">ဖွင့်</button>
+            <button type="button" onclick="deleteDraftById(${item.id})"
+              class="rounded-lg bg-red-500/15 px-2.5 py-1 font-semibold text-red-300 hover:bg-red-500/25">ဖျက်</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyText(elementId, successMsg) {
+      const text = document.getElementById(elementId).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function copyCurrentOutput() {
+      copyText('outSnippet', 'Output ကို Copy ကူးပြီးပါပြီ');
+    }
+
+    function exportDraftsJson() {
+      const jsonStr = JSON.stringify(drafts, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(() => toast('Drafts JSON ကို Copy ကူးပြီးပါပြီ')).catch(() => fallbackCopy(jsonStr, 'Drafts JSON ကို Copy ကူးပြီးပါပြီ'));
+      } else {
+        fallbackCopy(jsonStr, 'Drafts JSON ကို Copy ကူးပြီးပါပြီ');
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(msg);
+    }
+
+    loadState();
+    renderDrafts();
+    syncForge();
+  </script>
+</body>
+</html>
